@@ -37,8 +37,8 @@ func main() {
 		fmt.Fprintln(os.Stderr, "missing DB_DSN / -dsn")
 		os.Exit(1)
 	}
-	if cfg.jwtSecret == "" {
-		fmt.Fprintln(os.Stderr, "missing JWT_SECRET / -jwt-secret")
+	if err := validateJWTSecret(cfg.jwtSecret, os.Getenv("APP_ENV")); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 
@@ -57,6 +57,16 @@ func main() {
 		logger.Error("api server failed", "error", err)
 		os.Exit(1)
 	}
+}
+
+func validateJWTSecret(secret, appEnv string) error {
+	if secret == "" {
+		return fmt.Errorf("missing JWT_SECRET / -jwt-secret")
+	}
+	if appEnv == "production" && len([]byte(secret)) < 32 {
+		return fmt.Errorf("JWT_SECRET must be at least 32 bytes in production")
+	}
+	return nil
 }
 
 func openDB(dsn string) (*sql.DB, error) {

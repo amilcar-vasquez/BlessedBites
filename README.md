@@ -298,31 +298,23 @@ Frontend will be available at `http://localhost:5173`.
 
 ## Docker
 
-**Modern Setup** (recommended for full-stack development):
+**Local full-stack development:**
 
-Use `docker-compose.refactor.yml` which includes backend API, frontend, PostgreSQL, and Caddy reverse proxy:
-
-```bash
-docker compose -f docker-compose.refactor.yml up --build
-```
-
-Access the application at `http://localhost:8080` (via Caddy).
-
-Services:
-- **Frontend** (Svelte): http://localhost:3000 (or via Caddy on 8080)
-- **Backend API**: http://localhost:8080/api/v1 (or direct at :8080)
-- **Database**: PostgreSQL on :5432
-- **Caddy**: Reverse proxy on :8080
-
-**Legacy Setup** (original monolithic approach):
-
-`docker-compose.yml` defines a single app service (older configuration):
+The root `docker-compose.yml` starts the API, frontend, Caddy, and a local PostgreSQL database with development-only credentials:
 
 ```bash
 docker compose up --build
 ```
 
-This maps `4000:4000` and is no longer actively used.
+Access the application at `http://localhost:8080` (via Caddy). Do not use this Compose file for production: it creates a separate local database volume and uses development credentials.
+
+Services:
+- **Frontend** (Svelte): via Caddy on port 8080
+- **Backend API**: via Caddy on `/api/v1`
+- **Database**: private local PostgreSQL service
+- **Caddy**: Reverse proxy on :8080
+
+**Production deployment:** Use [deploying beside the current stack](./deploy/PRODUCTION.md). The production Compose file requires production-specific database, JWT, and upload-path settings; it does not define Postgres or create a database volume.
 
 ## Database And Documentation Assets
 
@@ -348,5 +340,5 @@ This maps `4000:4000` and is no longer actively used.
 
 **General:**
 - Keep API and frontend changes aligned with the OpenAPI spec.
-- Run `docker compose -f docker-compose.refactor.yml up --build` to test the full stack.
+- Run `docker compose up --build` to test the local full stack.
 - Document new endpoints in `backend/openapi.yaml`.

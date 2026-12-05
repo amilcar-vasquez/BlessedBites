@@ -105,11 +105,11 @@ frontend/build: ## Build the SvelteKit app for production
 
 .PHONY: docker/up
 docker/up: ## Start the full refactored stack (API + frontend + Caddy + Postgres)
-	docker compose -f docker-compose.refactor.yml up --build
+	docker compose up --build
 
 .PHONY: docker/down
 docker/down: ## Tear down the refactored stack
-	docker compose -f docker-compose.refactor.yml down
+	docker compose down
 
 .PHONY: docker/up/legacy
 docker/up/legacy: ## Start the original monolith compose stack

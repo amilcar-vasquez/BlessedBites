@@ -1,0 +1,48 @@
+services:
+  go-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      DB_DSN: "${BLESSEDBITES_PROD_DB_DSN:?Set BLESSEDBITES_PROD_DB_DSN to the existing production database}"
+      JWT_SECRET: "${BLESSEDBITES_PROD_JWT_SECRET:?Set a real BLESSEDBITES_PROD_JWT_SECRET}"
+      CORS_ORIGIN: "https://blessedbites.bz"
+      UPLOADS_DIR: /srv/uploads
+    expose:
+      - "8080"
+    volumes:
+      - type: bind
+        source: "${BLESSEDBITES_PROD_UPLOADS_DIR:?Set BLESSEDBITES_PROD_UPLOADS_DIR to the existing uploads directory}"
+        target: /srv/uploads
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+
+  svelte-frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      PUBLIC_API_BASE_URL: /api/v1
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - type: bind
+        source: "${BLESSEDBITES_PROD_UPLOADS_DIR:?Set BLESSEDBITES_PROD_UPLOADS_DIR to the existing uploads directory}"
+        target: /srv/uploads
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      - go-api
+      - svelte-frontend
+    restart: unless-stopped

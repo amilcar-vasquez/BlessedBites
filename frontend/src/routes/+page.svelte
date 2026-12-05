@@ -49,20 +49,20 @@
   const TESTIMONIALS = [
     {
       quote:
-        'The Golden Harvest Bowl is genuinely the best lunch in the neighborhood. Fresh, fast, and the flavors are incredible.',
-      name: 'Sarah M.',
+        '`Ingris makes DELICIOUS food!!! She was willing to make us supper meals for two weeks and to provide gluten-free meal options which were fantastic!!!`',
+      name: 'Jennifer Munger',
       role: 'Regular since 2023'
     },
     {
       quote:
-        'Ordered for the whole office — everything arrived hot and exactly as described. Blessed Bites never misses.',
-      name: 'James K.',
+        'Authentic Belizean meals! I enjoyed the atmosphere and the food was delicious. Highly recommend',
+      name: 'Xena Pinelo',
       role: 'Office lunch hero'
     },
     {
       quote:
-        'Beautiful food, honest portions, and the seasonal specials keep me coming back every single week.',
-      name: 'Amara O.',
+        '`Come here and eat nice Burritoss,Good and cheap place`',
+      name: 'Lucas Stephan',
       role: 'Weekly visitor'
     }
   ];
@@ -140,7 +140,7 @@
   </div>
 </section>
 
-<!-- About / testimonials -->
+<!-- About / testimonials  -->
 <section class="section about" id="about">
   <h2 class="headline-lg">Loved by the neighborhood</h2>
   <div class="grid">
@@ -156,6 +156,8 @@
     {/each}
   </div>
 </section>
+
+
 
 <style>
   .hero {
